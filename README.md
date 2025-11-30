@@ -74,17 +74,17 @@ mvn clean package -DskipTests
 1. Configure your database connection in application.yml
 2. Run the application: mvn spring-boot:run
 
-### Running Tests
-The project includes both unit tests and integration tests.
-- 
-- Unit Tests
+## Running Tests
 
-**Unit tests cover**:
--Candle aggregation service logic
--Candle completion service logic
--Candle history fetch service logic
--REST API validation
--Controller behavior with mocked services
+The project includes both unit tests and integration tests.
+
+**Unit tests**
+
+- Candle aggregation service logic
+- Candle completion service logic
+- Candle history fetch service logic
+- REST API validation
+- Controller behavior with mocked services
 
 ```bash
 # Run all unit tests (excludes integration tests)
@@ -94,8 +94,9 @@ mvn test
 mvn test -Dtest=CandleAggregationServiceTest
 ```
 
-- Integration Tests
-  Integration tests run with an in-memory database (H2) and test the full flow from repository to REST API.
+**Integration Tests**
+
+Integration tests run with an in-memory database (H2) and test the full flow from repository to REST API.
 ```bash
   # Run only integration tests
  mvn failsafe:integration-test
@@ -112,15 +113,16 @@ GET /history – Fetch candle history.
 - to (required): UNIX timestamp (seconds)
 
 **Responses**:
-200 OK – returns candle history.
-400 Bad Request – for validation errors.
-404 Not Found – if no candles exist for the requested input params.
+
+- 200 OK – returns candle history.
+- 400 Bad Request – for validation errors.
+- 404 Not Found – if no candles exist for the requested input params.
 
 ---
 
 ## Notes on Bonus Features
 
-Virtual Thread Executor: Enables non-blocking aggregation for multiple symbols without creating excessive OS threads.
-Graceful Shutdown: On application shutdown, all active candles are completed and persisted.
-Validation & Exception Handling: REST API validates input parameters and returns meaningful error responses.
-Extensibility: Adding new intervals or symbols is straightforward. Candle calculation logic is decoupled from ingestion.
+- Virtual Thread Executor: Enables non-blocking aggregation for multiple symbols without creating excessive OS threads.
+- Graceful Shutdown: On application shutdown, all active candles are completed and persisted.
+- Validation & Exception Handling: REST API validates input parameters and returns meaningful error responses.
+- Extensibility: Adding new intervals or symbols is straightforward. Candle calculation logic is decoupled from ingestion.
