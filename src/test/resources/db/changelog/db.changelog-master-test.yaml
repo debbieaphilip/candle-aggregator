@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: changes/h2-changelog.yaml
+      relativeToChangelogFile: true
+      context: test

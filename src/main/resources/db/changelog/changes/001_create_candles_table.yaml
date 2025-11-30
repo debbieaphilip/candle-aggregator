@@ -1,0 +1,62 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001
+      author: debbie.philip
+      changes:
+        - createTable:
+            tableName: candles
+            columns:
+              - column:
+                  name: symbol
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: time_interval
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: timestamp
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: open
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: high
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: low
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: close
+                  type: double precision
+                  constraints:
+                    nullable: false
+              - column:
+                  name: volume
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: candles
+            columnNames: symbol, time_interval, timestamp
+            constraintName: pk_candles
+      rollback:
+          - dropTable:
+              tableName: candles
+              cascadeConstraints: true

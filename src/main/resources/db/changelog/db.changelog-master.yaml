@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: changes/001_create_candles_table.yaml
+      relativeToChangelogFile: true
+      context: prod
