@@ -3,17 +3,28 @@ package com.multibank.candleaggregation.service;
 import com.multibank.candleaggregation.entity.CandleEntity;
 import com.multibank.candleaggregation.enums.TimeInterval;
 import com.multibank.candleaggregation.mapper.CandleMapper;
-import com.multibank.candleaggregation.model.BidAskEvent;
 import com.multibank.candleaggregation.model.Candle;
 import com.multibank.candleaggregation.repository.CandleRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.*;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.MockitoAnnotations;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.anyList;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 public class CandleCompletionServiceTest {
 
